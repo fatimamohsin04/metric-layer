@@ -1,0 +1,35 @@
+[
+  {
+    "channel": "email",
+    "opened": 516,
+    "closed": 435,
+    "eligible": 509,
+    "breaches": 251,
+    "late_closed": 176,
+    "backlog": 81,
+    "eligible_breach_pct": 49.31,
+    "resolved_only_breach_pct": 40.46
+  },
+  {
+    "channel": "phone",
+    "opened": 461,
+    "closed": 389,
+    "eligible": 450,
+    "breaches": 254,
+    "late_closed": 187,
+    "backlog": 72,
+    "eligible_breach_pct": 56.44,
+    "resolved_only_breach_pct": 48.07
+  },
+  {
+    "channel": "web",
+    "opened": 523,
+    "closed": 452,
+    "eligible": 515,
+    "breaches": 242,
+    "late_closed": 174,
+    "backlog": 71,
+    "eligible_breach_pct": 46.99,
+    "resolved_only_breach_pct": 38.5
+  }
+]

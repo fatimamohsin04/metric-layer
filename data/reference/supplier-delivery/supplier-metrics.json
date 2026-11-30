@@ -1,0 +1,26 @@
+[
+  {
+    "supplier": "Cedar",
+    "eligible_orders": 170,
+    "otif_orders": 9,
+    "otif_pct": 5.29,
+    "incomplete_orders": 62,
+    "outstanding_units": 1698
+  },
+  {
+    "supplier": "Dune",
+    "eligible_orders": 167,
+    "otif_orders": 8,
+    "otif_pct": 4.79,
+    "incomplete_orders": 66,
+    "outstanding_units": 2054
+  },
+  {
+    "supplier": "Palm",
+    "eligible_orders": 172,
+    "otif_orders": 8,
+    "otif_pct": 4.65,
+    "incomplete_orders": 79,
+    "outstanding_units": 2510
+  }
+]

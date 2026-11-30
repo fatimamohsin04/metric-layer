@@ -1,0 +1,95 @@
+[
+  {
+    "reason": "exact duplicate",
+    "record": {
+      "order_id": "O0001",
+      "order_date": "2025-06-16",
+      "city": "Jeddah",
+      "channel": "Store",
+      "status": "Delivered"
+    }
+  },
+  {
+    "reason": "conflicting duplicate",
+    "record": {
+      "order_id": "O0002",
+      "order_date": "2025-04-06",
+      "city": "Jeddah",
+      "channel": "Web",
+      "status": "Delivered"
+    }
+  },
+  {
+    "reason": "conflicting duplicate",
+    "record": {
+      "order_id": "O0002",
+      "order_date": "2025-04-06",
+      "city": "Dammam",
+      "channel": "Web",
+      "status": "Delivered"
+    }
+  },
+  {
+    "reason": "exact duplicate",
+    "record": {
+      "refund_id": "R00001",
+      "line_id": "L00010",
+      "refund_halala": "12400",
+      "reason": "Wrong item",
+      "refund_date": "2025-04-04"
+    }
+  },
+  {
+    "reason": "missing parent order",
+    "record": {
+      "line_id": "L00002",
+      "order_id": "O0002",
+      "category": "Books",
+      "quantity": "1",
+      "unit_price_halala": "2500",
+      "discount_halala": "500"
+    }
+  },
+  {
+    "reason": "missing parent order",
+    "record": {
+      "line_id": "L99998",
+      "order_id": "MISSING",
+      "category": "Home",
+      "quantity": "1",
+      "unit_price_halala": "4900",
+      "discount_halala": "0"
+    }
+  },
+  {
+    "reason": "invalid quantity or money",
+    "record": {
+      "line_id": "L99999",
+      "order_id": "O0003",
+      "category": "Books",
+      "quantity": "-1",
+      "unit_price_halala": "2500",
+      "discount_halala": "0"
+    }
+  },
+  {
+    "reason": "missing parent line",
+    "record": {
+      "refund_id": "R99998",
+      "line_id": "MISSING",
+      "refund_halala": "200",
+      "reason": "Damaged",
+      "refund_date": "2025-06-15"
+    }
+  },
+  {
+    "reason": "invalid or excessive cumulative refund",
+    "record": {
+      "refund_id": "R99999",
+      "line_id": "L00001",
+      "refund_halala": "999999",
+      "reason": "Wrong item",
+      "refund_date": "2025-07-20"
+    }
+  }
+]
