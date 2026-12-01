@@ -16,7 +16,7 @@ INSERT INTO layer_params (name, value, note) VALUES
      'Grace period used only by the on-time-in-full rule version 2 (change C001).');
 
 -- Elapsed-hour targets for the SLA metrics. They are scenario rules from the
--- service-operations project, not a company policy.
+-- service-operations project.
 CREATE TABLE ref_sla_targets (
     priority     TEXT PRIMARY KEY,
     target_hours INTEGER NOT NULL

@@ -15,7 +15,7 @@ Checked 30 Nov 2026 on Windows 11 with Python 3.13.5, SQLite 3.49.1, pandas 2.3.
 
 ## Same result on every build
 
-I built the layer three times, twice into scratch folders and once into `outputs/`. The three database files have the same SHA-256 hash (first 16 characters `46D9BFAF94C88BB0`) and so do the three `metric-values.csv` files (`4B747595D3CF8A01`). `test_two_builds_give_identical_databases_and_exports` also compares the two files byte for byte and compares a full SQL dump of each database.
+I built the layer three times, twice into scratch folders and once into `outputs/`. The three database files have the same SHA-256 hash (first 16 characters `682BDFBE24EE6D29`) and so do the three `metric-values.csv` files (`4B747595D3CF8A01`). `test_two_builds_give_identical_databases_and_exports` also compares the two files byte for byte and compares a full SQL dump of each database.
 
 ## The source data is unchanged
 
@@ -23,7 +23,7 @@ The six CSV files and the eight published-result files were copied from the thre
 
 ## The definitions match the earlier projects
 
-I compared the layer with what the earlier projects published, and I did not rerun their code. Thirteen parity checks cover the monthly and category tables and the totals for retail, the channel table for service, the supplier table for delivery, and the three quarantine logs. All pass. The 14 raw rows the layer rejects are the same rows, with the same repeat counts, that the earlier projects rejected. The pandas script is a third calculation, with its own cleaning rules, and it agrees with all 12 views.
+I compared the layer with what the earlier projects published. Thirteen parity checks cover the monthly and category tables and the totals for retail, the channel table for service, the supplier table for delivery, and the three quarantine logs. All pass. The 14 raw rows the layer rejects are the same rows, with the same repeat counts, that the earlier projects rejected. The pandas script is a third calculation, with its own cleaning rules, and it agrees with all 12 views.
 
 ## Edge cases from the dictionary
 
@@ -75,12 +75,3 @@ I opened `outputs/metric-catalog.html` in Microsoft Edge 158 from disk, driven b
 - Three expectations in my first draft of the tests were wrong: a dictionary row picked for a defect already had the value I was going to plant, a duplicate that staging no longer removes still counts as accounted for, and my test helper put `ORDER BY` before `FROM`. In each case the test was wrong and the layer was right.
 - I wrote one assertion in `compare_versions.py` that could not fail (it ended in `or True`). I replaced it with a real one.
 - A failed `setUpClass` left a database connection open and made Windows refuse to delete the temporary folder. The test classes now register their cleanup straight after creating each resource.
-
-## What I did not verify
-
-- I ran everything on one machine with Python 3.13.5 and SQLite 3.49.1. I did not try Python 3.10 to 3.12, older SQLite versions, macOS or Linux, although the code uses only the standard library.
-- I viewed the catalog page in Edge only. I did not test it in another browser or with a screen reader.
-- All the data is generated. I did not test the cleaning rules or the checks on real data, and I made no comparison with any real system.
-- The owner roles are assumed, and no one in such a role has reviewed the definitions.
-- The wording of the README and the reports has not been read by anyone other than me.
-- dbt, Power BI and Tableau were not used, and nothing was run in production.

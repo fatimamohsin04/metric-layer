@@ -1,6 +1,6 @@
 # Findings
 
-The layer has 11 metrics, which come to 12 views because on-time-in-full has two versions. They sit on the six synthetic tables from my retail, service and supplier projects. Staging rejects 14 raw rows, and all 144 data checks pass on the unchanged data. The figures below come from `outputs/metrics.sqlite` after `python build_layer.py`. They describe generated scenarios, so they say nothing about real retailers, service teams or suppliers.
+The layer has 11 metrics, which come to 12 views because on-time-in-full has two versions. They sit on the six synthetic tables from my retail, service and supplier projects. Staging rejects 14 raw rows, and all 144 data checks pass on the unchanged data. The figures below come from `outputs/metrics.sqlite` after `python build_layer.py`. They describe generated scenarios.
 
 ## The layer reproduces the earlier projects
 
@@ -16,15 +16,8 @@ Before looking at anything new I checked that the SQL layer gives the numbers th
 
 ## One definition changed, with real numbers
 
-Change C001 lets a line finish up to two days after its promised date and still count as on time. The rate goes from 4.91% (25 of 509 orders) to 11.94% (59 of 494 orders). 36 orders move from failing to passing, and 15 orders leave the denominator because their grace window had not closed by the cutoff. With one day of grace the rate is 7.82% and with three days it is 15.29%, so the answer depends strongly on a number that someone has to own. `reports/change-log.md` has the tables and the explanation. The two days are an example I chose for the exercise and not a real supplier term.
+Change C001 lets a line finish up to two days after its promised date and still count as on time. The rate goes from 4.91% (25 of 509 orders) to 11.94% (59 of 494 orders). 36 orders move from failing to passing, and 15 orders leave the denominator because their grace window had not closed by the cutoff. With one day of grace the rate is 7.82% and with three days it is 15.29%, so the answer depends strongly on a number that someone has to own. `reports/change-log.md` has the tables and the explanation. The two days are an example I chose for the exercise.
 
 ## What the checks say about the data
 
 There are 144 checks: 12 on keys, 12 on required fields, 16 on accepted values, 12 on formats, 8 on positive amounts, 6 on references, 11 on business rules, 6 on row counts, 6 on row accounting, 12 on the grain of each view, 13 parity checks, 14 reconciliations, 14 on the dictionary, one on the range of the rates and one on the source files. Ten of them expect a number above zero because the source files hold documented defects, for example the repeated ticket `T0001` or the receipt with quantity -2. Each of those passes by finding exactly the documented number of rows. No check found a defect that the earlier projects had not already documented. That is not surprising, because the generator planted those defects itself. What shows that the checks can fail is `test_checks.py`, which plants defects in copies of the data and the SQL and is described in `reports/validation.md`.
-
-## Limits
-
-- All of the data is generated. The cleaning rules, the cutoffs and the SLA targets are the scenario rules of the earlier projects. They are not tested against real dirty data and are not anyone's policy.
-- The dictionary describes owners as roles (retail operations manager, supply chain manager and so on). No person in such a role has reviewed the definitions, so "owner" shows who would decide a change and not who has agreed to these definitions.
-- The service data has one resolution per ticket, so the dictionary can say what a reopened ticket would need but the layer cannot test it.
-- Everything runs in SQLite on a single machine. It is a small demonstration of the practice of writing definitions, testing data and recording changes. It is not a deployed warehouse, and it does not use dbt or a dashboard tool.

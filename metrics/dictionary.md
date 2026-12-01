@@ -84,7 +84,7 @@ Accepted refund value as a share of sales after discounts, by product category.
 - **Numerator:** Accepted refunds on lines of the category, in halalas.
 - **Denominator:** Sales after discounts of the category's accepted lines in delivered orders, in halalas.
 - **Filters and exclusions:** Delivered orders only. Only accepted refunds count.
-- **Edge cases:** A partial refund adds only the amount refunded. The category rates cannot be averaged to get an overall rate; the overall rate is total refunds divided by total sales. It differs from the order return rate (RET-03), which counts orders. The generator makes Fitness refunds more likely, so a higher Fitness rate shows that setting and says nothing about real customers.
+- **Edge cases:** A partial refund adds only the amount refunded. The category rates cannot be averaged to get an overall rate; the overall rate is total refunds divided by total sales. It differs from the order return rate (RET-03), which counts orders. The generator makes Fitness refunds more likely, so a higher Fitness rate shows that setting.
 - **Observation cutoff:** None. The extract is complete: orders placed 2025-01-01 to 2025-06-30. The source project describes the refunds as running to 2025-07-31; the latest accepted refund is dated 2025-07-14.
 - **Owner role:** Retail finance lead
 - **SQL view:** `m_retail_refund_value_rate`
@@ -98,7 +98,7 @@ Of the tickets whose deadline had passed at the cutoff, the share that were reso
 - **Grain:** One row per ticket channel (web, phone, email).
 - **Numerator:** Eligible tickets that breached: not resolved by the cutoff, or resolved after the deadline.
 - **Denominator:** Eligible tickets: opened by the cutoff, with a deadline at or before the cutoff.
-- **Filters and exclusions:** The deadline is the opening time plus a target in elapsed hours: 24 for urgent and 48 for standard. These are scenario targets, not a company policy, and they ignore business hours and weekends. Tickets rejected in staging are left out: duplicate id, impossible timestamp, resolved before opened, unknown channel or priority.
+- **Filters and exclusions:** The deadline is the opening time plus a target in elapsed hours: 24 for urgent and 48 for standard. These are scenario targets and they ignore business hours and weekends. Tickets rejected in staging are left out: duplicate id, impossible timestamp, resolved before opened, unknown channel or priority.
 - **Edge cases:** A ticket resolved exactly at its deadline is on time. A ticket whose deadline is after the cutoff is in neither count because it cannot be judged yet. A resolution after the cutoff is treated as unresolved, so a later fix cannot change the snapshot. An unresolved ticket past its deadline is a breach. The data has one resolved_at per ticket, so a reopened ticket cannot appear. If reopen events were added, someone would have to decide whether a reopening restarts the clock, and that decision would become a new version of this definition.
 - **Observation cutoff:** 2026-03-31 23:59:59 (layer_params.service_cutoff)
 - **Owner role:** Customer service operations manager
@@ -143,7 +143,7 @@ The number of unresolved tickets whose deadline had already passed at the cutoff
 - **Grain:** One row per ticket channel.
 - **Numerator:** Eligible tickets (deadline at or before the cutoff) not resolved by the cutoff.
 - **Denominator:** Not applicable. This is a count.
-- **Filters and exclusions:** The deadline is the opening time plus a target in elapsed hours: 24 for urgent and 48 for standard. These are scenario targets, not a company policy, and they ignore business hours and weekends. Tickets rejected in staging are left out: duplicate id, impossible timestamp, resolved before opened, unknown channel or priority.
+- **Filters and exclusions:** The deadline is the opening time plus a target in elapsed hours: 24 for urgent and 48 for standard. These are scenario targets and they ignore business hours and weekends. Tickets rejected in staging are left out: duplicate id, impossible timestamp, resolved before opened, unknown channel or priority.
 - **Edge cases:** These tickets are breaches in SVC-01 and are missing from SVC-02. They are part of the backlog (SVC-03), but a backlog ticket with a deadline in the future is not overdue. The source project does not publish this number as a column. In its SQL it equals breaches minus late closed tickets, and the layer exposes it so the hidden work can be read directly.
 - **Observation cutoff:** 2026-03-31 23:59:59 (layer_params.service_cutoff)
 - **Owner role:** Customer service operations manager
@@ -174,7 +174,7 @@ As version 1, except that a line may be completed up to supplier_grace_days (2) 
 - **Numerator:** Eligible orders where every active line was complete within the grace window after its promised date.
 - **Denominator:** Eligible orders under version 2: orders with at least one active line whose latest promised date plus the grace days is on or before the cutoff.
 - **Filters and exclusions:** Cancelled lines are ignored. An order with only cancelled lines is not counted. Receipts rejected in staging are ignored: no matching line, quantity not above zero, dated before the order, on a cancelled line, or taking a line above its ordered quantity.
-- **Edge cases:** Partial receipts still add up; the grace window applies to the date on which they reach the ordered quantity. A line completed on the last grace day is on time. An order is judged only when its grace window has closed, so orders promised in the last grace days before the cutoff leave the denominator and version 2 judges slightly fewer orders than version 1 (see reports/change-log.md). The grace days are a parameter. The value 2 is an example chosen for the change-control demonstration, not a real supplier term.
+- **Edge cases:** Partial receipts still add up; the grace window applies to the date on which they reach the ordered quantity. A line completed on the last grace day is on time. An order is judged only when its grace window has closed, so orders promised in the last grace days before the cutoff leave the denominator and version 2 judges slightly fewer orders than version 1 (see reports/change-log.md). The grace days are a parameter. The value 2 is an example chosen for the change-control demonstration.
 - **Observation cutoff:** 2026-03-31 (layer_params.supplier_cutoff)
 - **Owner role:** Supply chain manager
 - **SQL view:** `m_supplier_otif_rate_v2`

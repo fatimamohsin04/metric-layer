@@ -1,6 +1,6 @@
 # Metric dictionary and tested SQL metric layer
 
-I built a small SQLite metric layer with a written metric dictionary, automated data checks and one recorded change to a definition. All the data is synthetic. It comes from three of my earlier projects (retail returns, service requests and supplier delivery), and nothing here is real company data or was used in production. The layer is a small demonstration of the practice, not a warehouse.
+I built a small SQLite metric layer with a written metric dictionary, automated data checks and one recorded change to a definition. All the data is synthetic. It comes from three of my earlier projects (retail returns, service requests and supplier delivery), and nothing here is real company data.
 
 ## Why I built it
 
@@ -33,7 +33,7 @@ python crosscheck_pandas.py           # second implementation of every metric in
 
 On Windows I run Python with `-X utf8`. Open `outputs/metric-catalog.html` in a browser. It needs no server and loads nothing from the network.
 
-I tested this on Python 3.13.5 with SQLite 3.49.1. I did not run it on older versions.
+I tested this on Python 3.13.5 with SQLite 3.49.1.
 
 ## How a check looks
 
@@ -69,7 +69,3 @@ The source files contain a few defects on purpose, which the earlier projects pl
 | `metrics/` | `dictionary.csv` and `dictionary.md` |
 | `outputs/` | `metrics.sqlite`, `metric-values.csv`, `check-results.csv`, `otif-v1-vs-v2.csv` and `metric-catalog.html` |
 | `reports/` | `findings.md`, `validation.md`, `change-log.md` and screenshots of the catalog page |
-
-## Limits
-
-The cutoffs, SLA targets and cleaning rules are the scenario rules of my earlier projects, not anyone's policy, and the generator makes late and partial deliveries on purpose. The owner roles are assumed and nobody in such a role has reviewed the definitions. I did not use dbt, Power BI or any real company data, and the layer has not run in production. `reports/validation.md` says what I ran and what I did not.

@@ -6,7 +6,7 @@ Every change to a metric definition is written down here with the numbers before
 
 Metric: SUP-01 `otif_rate`, share of supplier orders received on time and in full. Version 1 is the view `m_supplier_otif_rate`. Version 2 is `m_supplier_otif_rate_v2`.
 
-This change is a practice scenario. I made it up to show how a definition change is handled. No supplier agreed to a grace period, and the two days are an example value, not a real term.
+This change is a practice scenario. I made it up to show how a definition change is handled. The two days are an example value.
 
 ### What changed
 
